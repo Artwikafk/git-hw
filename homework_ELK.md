@@ -30,7 +30,8 @@
 
 Конфиги
 
-```Docker-compose.yml
+Docker-compose.yml
+```
 version: '3.7'
 
 services:
