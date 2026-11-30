@@ -1,0 +1,29 @@
+# Домашнее задание по лекции "ELK" - `Караяни Кирилл`
+
+### Задание 1. Elasticsearch 
+
+Установите и запустите Elasticsearch, после чего поменяйте параметр cluster_name на случайный. 
+
+[скриншот команды 'curl -X GET 'localhost:9200/_cluster/health?pretty'](https://github.com/Artwikafk/git-hw/blob/main/img/Задание1.png) 
+
+### Задание 2. Kibana
+
+Установите и запустите Kibana.
+
+[скриншот интерфейса Kibana](https://github.com/Artwikafk/git-hw/blob/main/img/Задание2.png) 
+
+---
+
+### Задание 3. Logstash
+
+Установите и запустите Logstash и Nginx. С помощью Logstash отправьте access-лог Nginx в Elasticsearch. 
+
+[скриншот интерфейса Kibana, на котором видны логи Nginx](https://github.com/Artwikafk/git-hw/blob/main/img/Задание3.png) 
+
+---
+
+### Задание 4. Filebeat. 
+
+Установите и запустите Filebeat. Переключите поставку логов Nginx с Logstash на Filebeat. 
+
+[скриншот интерфейса Kibana, на котором видны логи Nginx, которые были отправлены через Filebeat](https://github.com/Artwikafk/git-hw/blob/main/img/Задание4.png) 
