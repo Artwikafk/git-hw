@@ -27,3 +27,78 @@
 Установите и запустите Filebeat. Переключите поставку логов Nginx с Logstash на Filebeat. 
 
 ![скриншот интерфейса Kibana, на котором видны логи Nginx, которые были отправлены через Filebeat](https://github.com/Artwikafk/git-hw/blob/main/img/ELK4.png)   
+
+Конфиги
+
+```Docker-compose.yml
+version: '3.7'
+
+services:
+  elasticsearch:
+    image: elasticsearch:7.16.1
+    volumes:
+      - ./configs/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml:ro
+    environment:
+      ES_JAVA_OPTS: "-Xmx512m -Xms512m"
+      discovery.type: single-node
+    ports:
+      - "9200:9200"
+    networks:
+      - elk
+
+  kibana:
+    image: kibana:7.16.1
+    volumes:
+      - ./configs/kibana.yml:/usr/share/kibana/config/kibana.yml:ro
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk
+
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/logs:/var/log/nginx
+    networks:
+      - elk
+
+  logstash:
+    image: logstash:7.16.2
+    volumes:
+      - ./configs/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
+      - ./configs/pipelines.yml:/usr/share/logstash/config/pipelines.yml:ro
+      - ./configs/nginx.conf:/usr/share/logstash/pipeline/nginx.conf:ro
+      - ./nginx/logs:/var/log/nginx:ro
+    environment:
+      LS_JAVA_OPTS: "-Xmx512m -Xms512m"
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk
+
+  filebeat:
+    image: elastic/filebeat:7.16.2
+    user: root
+    volumes:
+      - ./configs/filebeat.yml:/usr/share/filebeat/filebeat.yml:ro
+      - ./nginx/logs:/var/log/nginx:ro
+    depends_on:
+      - elasticsearch
+    networks:
+      - elk
+
+networks:
+  elk:
+    driver: bridge
+
+```elasticsearch.yml
+cluster.name: "my-home-elk"
+network.host: 0.0.0.0
+discovery.type: single-node
+xpack.security.enabled: false
+```
+
