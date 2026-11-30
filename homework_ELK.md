@@ -95,11 +95,68 @@ services:
 networks:
   elk:
     driver: bridge
-
-```elasticsearch.yml
+```
+elasticsearch.yml
+```
 cluster.name: "my-home-elk"
 network.host: 0.0.0.0
 discovery.type: single-node
 xpack.security.enabled: false
 ```
+kibana.yml
+```
+server.host: "0.0.0.0"
+elasticsearch.hosts: ["http://elasticsearch:9200"]
+```
+logstash.yml
+```
+http.host: "0.0.0.0"
+```
+filebeat.yml
+```
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/nginx/access.log
+    fields:
+      source: nginx-filebeat
+
+output.elasticsearch:
+  hosts: ["http://elasticsearch:9200"]
+  index: "nginx-filebeat-%{+yyyy.MM.dd}"
+
+setup.ilm.enabled: false
+setup.template.name: "nginx-filebeat"
+setup.template.pattern: "nginx-filebeat-*"
+```
+pipelines.yml
+```
+- pipeline.id: nginx
+  path.config: "/usr/share/logstash/pipeline/nginx.conf"
+```
+nginx.conf
+```
+input {
+  file {
+    path => "/var/log/nginx/access.log"
+    start_position => "beginning"
+    sincedb_path => "/dev/null"
+  }
+}
+
+output {
+  elasticsearch {
+    hosts => ["http://elasticsearch:9200"]
+    index => "nginx-logstash-%{+YYYY.MM.dd}"
+  }
+  stdout { codec => rubydebug }
+}
+```
+
+
+
+
+
+
 
