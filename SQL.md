@@ -95,11 +95,4 @@ host all all all scram-sha-256
 ```
 </details>
 
-<details>
-<summary>Развернуть dockerfile_slave</summary>
-
-```
-```
-</details>
-
  
