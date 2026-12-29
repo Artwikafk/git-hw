@@ -32,7 +32,9 @@
 Пришлите блоксхему, где и что будет располагаться. Опишите, в каких режимах будут работать сервера.` 
 
 
-![скриншот 3](https://github.com/Artwikafk/git-hw/blob/main/img/sql3.png)  
+![скриншот 1](https://github.com/Artwikafk/git-hw/blob/main/img/sql3.png)  
+
+![скриншот 2](https://github.com/Artwikafk/git-hw/blob/main/img/sql1.png)  
 
 Отказоустойчив, разделение нагрузки на сервера. Шардирование можно выполнить как вертикально, так и горизонтально.
 
